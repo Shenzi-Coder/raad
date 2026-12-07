@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتحادیه رعدالعزه | RAAD AL-EZZA</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="cyber-bg"></div>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-mark">⚡</div>
+    <div>
+      <div class="logo-text">RAAD AL-EZZA</div>
+      <div class="logo-sub">اتحادیه رعدالعزه</div>
+    </div>
+  </div>
+  <nav class="main-nav" id="mainNav">
+    <a href="#hero">خانه</a>
+    <a href="#stats">آمار</a>
+    <a href="#announcements">اطلاعیه‌ها</a>
+    <a href="#challenges">چالش‌ها</a>
+    <a href="#peace">صلح</a>
+    <a href="#members">اعضا</a>
+    <a href="#media">رسانه</a>
+    <a href="#logs">رویدادها</a>
+    <a class="nav-cta" href="{{ url_for('president_login') }}">پنل ریاست</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="منو">☰</button>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="scanline"></div>
+    <div class="hero-content">
+      <div class="hero-badge">CYBER COMMAND PLATFORM</div>
+      <h1 class="hero-title">RAAD AL-EZZA</h1>
+      <h2 class="hero-sub">اتحادیه رعدالعزه</h2>
+      <p class="hero-slogan">«صلح‌طلب ولی جنگ‌بلد»</p>
+      <p class="hero-desc">مرکز فرماندهی سایبری اتحادیه — مدیریت رسانه، آمار، اعضا و چالش‌های رسانه‌ای در یک پلتفرم یکپارچه.</p>
+      <div class="hero-actions">
+        <a href="#stats" class="btn btn-primary">مشاهده وضعیت اتحادیه</a>
+        <a href="#members" class="btn btn-ghost">مشاهده اعضا</a>
+        <a href="#announcements" class="btn btn-ghost">اطلاعیه‌ها</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" class="section">
+    <div class="section-head">
+      <span class="section-tag">UNION STATUS</span>
+      <h2>وضعیت فعلی اتحادیه</h2>
+    </div>
+    <div class="status-card">
+      <div class="status-dot {{ 'green' if settings.union_status == 'ACTIVE' else 'red' }}"></div>
+      <div>
+        <div class="status-label">{{ settings.union_status }}</div>
+        <div class="status-msg">{{ settings.status_message }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="section">
+    <div class="section-head">
+      <span class="section-tag">RAAD STATISTICS</span>
+      <h2>آمار کلی اتحادیه</h2>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card wins">
+        <div class="stat-label">بردها</div>
+        <div class="stat-value" data-key="wins" data-target="{{ stats.wins.value }}">0</div>
+        <div class="stat-en">WINS</div>
+      </div>
+      <div class="stat-card peaces">
+        <div class="stat-label">صلح‌ها</div>
+        <div class="stat-value" data-key="peaces" data-target="{{ stats.peaces.value }}">0</div>
+        <div class="stat-en">PEACES</div>
+      </div>
+      <div class="stat-card losses">
+        <div class="stat-label">باخت‌ها</div>
+        <div class="stat-value" data-key="losses" data-target="{{ stats.losses.value }}">0</div>
+        <div class="stat-en">LOSSES</div>
+      </div>
+      <div class="stat-card members">
+        <div class="stat-label">اعضا</div>
+        <div class="stat-value" data-key="members" data-target="{{ stats.members.value }}">0</div>
+        <div class="stat-en">MEMBERS</div>
+      </div>
+      <div class="stat-card challenges">
+        <div class="stat-label">چالش‌ها</div>
+        <div class="stat-value" data-key="challenges" data-target="{{ stats.challenges.value }}">0</div>
+        <div class="stat-en">CHALLENGES</div>
+      </div>
+      <div class="stat-card announcements">
+        <div class="stat-label">اطلاعیه‌ها</div>
+        <div class="stat-value" data-key="announcements" data-target="{{ stats.announcements.value }}">0</div>
+        <div class="stat-en">ANNOUNCEMENTS</div>
+      </div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-box">
+        <h3>نمودار عملکرد</h3>
+        <canvas id="barChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>توزیع نتایج</h3>
+        <canvas id="pieChart" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="announcements" class="section">
+    <div class="section-head">
+      <span class="section-tag">OFFICIAL ANNOUNCEMENTS</span>
+      <h2>آخرین اطلاعیه‌های رئیس</h2>
+    </div>
+    <div class="cards-grid">
+      {% for a in announcements %}
+      <article class="cyber-card">
+        <div class="card-tag">{{ a.category }}</div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.body[:180] }}{% if a.body|length > 180 %}...{% endif %}</p>
+        <div class="card-meta">{{ a.created_at[:10] }}</div>
+      </article>
+      {% else %}
+      <div class="empty-state">اطلاعیه‌ای ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="challenges" class="section">
+    <div class="section-head">
+      <span class="section-tag">RAAD MEDIA CHALLENGES</span>
+      <h2>چالش‌های رسانه‌ای</h2>
+    </div>
+    <div class="cards-grid">
+      {% for c in challenges %}
+      <article class="cyber-card status-{{ c.status|lower }}">
+        <div class="card-tag">{{ c.status }}</div>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description[:160] }}{% if c.description|length > 160 %}...{% endif %}</p>
+        <div class="card-meta">موضوع: {{ c.subject }}</div>
+      </article>
+      {% else %}
+      <div class="empty-state">چالشی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="peace" class="section">
+    <div class="section-head">
+      <span class="section-tag">PEACE PROTOCOL</span>
+      <h2>توافق‌ها و صلح‌ها</h2>
+    </div>
+    <div class="cards-grid">
+      {% for p in peaces %}
+      <article class="cyber-card peace">
+        <div class="card-tag">{{ p.status }}</div>
+        <h3>{{ p.title }}</h3>
+        <p>طرف‌ها: {{ p.parties }}</p>
+        <div class="card-meta">{{ p.start_date }}</div>
+      </article>
+      {% else %}
+      <div class="empty-state">توافقی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="members" class="section">
+    <div class="section-head">
+      <span class="section-tag">RAAD MEMBERS</span>
+      <h2>اعضای فعال</h2>
+    </div>
+    <div class="members-grid">
+      {% for m in members %}
+      <div class="member-card">
+        <div class="avatar">{{ m.username[0]|upper }}</div>
+        <div class="member-name">{{ m.username }}</div>
+        <div class="member-role">{{ m.role }}</div>
+        <div class="member-date">{{ m.joined_at[:10] if m.joined_at else '' }}</div>
+      </div>
+      {% else %}
+      <div class="empty-state">عضوی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+    <div class="auth-forms">
+      <form class="auth-form" method="post" action="{{ url_for('register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h3>ثبت‌نام عضو جدید</h3>
+        <input name="username" placeholder="نام کاربری" required minlength="3">
+        <input name="password" type="password" placeholder="رمز عبور" required minlength="6">
+        <button class="btn btn-primary" type="submit">ثبت‌نام</button>
+      </form>
+      <form class="auth-form" method="post" action="{{ url_for('member_login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h3>ورود اعضا</h3>
+        <input name="username" placeholder="نام کاربری" required>
+        <input name="password" type="password" placeholder="رمز عبور" required>
+        <button class="btn btn-primary" type="submit">ورود</button>
+      </form>
+    </div>
+    {% if session.member_name %}
+    <form method="post" action="{{ url_for('member_logout') }}" class="logout-bar">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span>خوش آمدی، {{ session.member_name }}</span>
+      <button class="btn btn-ghost" type="submit">خروج</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <section id="media" class="section">
+    <div class="section-head">
+      <span class="section-tag">SHANZI MEDIA</span>
+      <h2>رسانه SHANZI</h2>
+    </div>
+    <div class="cards-grid">
+      {% for v in media %}
+      <article class="cyber-card media">
+        <div class="card-tag">{{ v.category }}</div>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.description[:140] }}</p>
+        {% if v.apriat_url %}<a class="btn btn-ghost" href="{{ v.apriat_url }}" target="_blank" rel="noopener">مشاهده در آپارات</a>{% endif %}
+      </article>
+      {% else %}
+      <div class="empty-state">ویدئویی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+    {% if settings.aparat_channel %}
+    <div class="channel-link">
+      <a class="btn btn-primary" href="{{ settings.aparat_channel }}" target="_blank" rel="noopener">کانال آپارات اتحادیه</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section id="logs" class="section">
+    <div class="section-head">
+      <span class="section-tag">RAAD ACTIVITY LOG</span>
+      <h2>تاریخچه رویدادها</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="cyber-table">
+        <thead><tr><th>زمان</th><th>نوع</th><th>توضیحات</th></tr></thead>
+        <tbody>
+        {% for l in logs %}
+          <tr><td>{{ l.created_at[:19] }}</td><td>{{ l.event_type }}</td><td>{{ l.description }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">رویدادی ثبت نشده است.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <div class="logo-text">RAAD AL-EZZA</div>
+    <div class="logo-sub">«صلح‌طلب ولی جنگ‌بلد»</div>
+  </div>
+  <div class="footer-note">ساخته‌شده توسط برند <strong>SHANZI</strong> | © 2025 اتحادیه رعدالعزه</div>
+</footer>
+
+<div id="flash-container">
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in msgs %}
+  <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
