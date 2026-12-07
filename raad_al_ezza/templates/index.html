@@ -9,6 +9,7 @@
 <body>
 <div class="cyber-bg"></div>
 
+<!-- ═══════════ HEADER ═══════════ -->
 <header class="site-header">
   <div class="logo">
     <div class="logo-mark">⚡</div>
@@ -19,9 +20,11 @@
   </div>
   <nav class="main-nav" id="mainNav">
     <a href="#hero">خانه</a>
+    <a href="#status">وضعیت</a>
     <a href="#stats">آمار</a>
     <a href="#announcements">اطلاعیه‌ها</a>
     <a href="#challenges">چالش‌ها</a>
+    <a href="#attacks">حملات</a>
     <a href="#peace">صلح</a>
     <a href="#members">اعضا</a>
     <a href="#media">رسانه</a>
@@ -32,14 +35,18 @@
 </header>
 
 <main>
+  <!-- ═══════════ HERO ═══════════ -->
   <section id="hero" class="hero">
     <div class="scanline"></div>
     <div class="hero-content">
       <div class="hero-badge">CYBER COMMAND PLATFORM</div>
-      <h1 class="hero-title">RAAD AL-EZZA</h1>
+      <h1 class="hero-title" data-text="RAAD AL-EZZA">RAAD AL-EZZA</h1>
       <h2 class="hero-sub">اتحادیه رعدالعزه</h2>
       <p class="hero-slogan">«صلح‌طلب ولی جنگ‌بلد»</p>
-      <p class="hero-desc">مرکز فرماندهی سایبری اتحادیه — مدیریت رسانه، آمار، اعضا و چالش‌های رسانه‌ای در یک پلتفرم یکپارچه.</p>
+      <p class="hero-desc">
+        مرکز فرماندهی سایبری اتحادیه — مدیریت رسانه، آمار، اعضا و چالش‌های رسانه‌ای
+        در یک پلتفرم یکپارچه و امن.
+      </p>
       <div class="hero-actions">
         <a href="#stats" class="btn btn-primary">مشاهده وضعیت اتحادیه</a>
         <a href="#members" class="btn btn-ghost">مشاهده اعضا</a>
@@ -48,6 +55,7 @@
     </div>
   </section>
 
+  <!-- ═══════════ STATUS ═══════════ -->
   <section id="status" class="section">
     <div class="section-head">
       <span class="section-tag">UNION STATUS</span>
@@ -62,6 +70,7 @@
     </div>
   </section>
 
+  <!-- ═══════════ STATS ═══════════ -->
   <section id="stats" class="section">
     <div class="section-head">
       <span class="section-tag">RAAD STATISTICS</span>
@@ -101,16 +110,17 @@
     </div>
     <div class="charts-row">
       <div class="chart-box">
-        <h3>نمودار عملکرد</h3>
+        <h3>[ BARS ] نمودار عملکرد</h3>
         <canvas id="barChart" height="220"></canvas>
       </div>
       <div class="chart-box">
-        <h3>توزیع نتایج</h3>
+        <h3>[ PIE ] توزیع نتایج</h3>
         <canvas id="pieChart" height="220"></canvas>
       </div>
     </div>
   </section>
 
+  <!-- ═══════════ ANNOUNCEMENTS ═══════════ -->
   <section id="announcements" class="section">
     <div class="section-head">
       <span class="section-tag">OFFICIAL ANNOUNCEMENTS</span>
@@ -122,7 +132,7 @@
         <div class="card-tag">{{ a.category }}</div>
         <h3>{{ a.title }}</h3>
         <p>{{ a.body[:180] }}{% if a.body|length > 180 %}...{% endif %}</p>
-        <div class="card-meta">{{ a.created_at[:10] }}</div>
+        <div class="card-meta">// {{ a.created_at[:19] }}</div>
       </article>
       {% else %}
       <div class="empty-state">اطلاعیه‌ای ثبت نشده است.</div>
@@ -130,6 +140,7 @@
     </div>
   </section>
 
+  <!-- ═══════════ CHALLENGES ═══════════ -->
   <section id="challenges" class="section">
     <div class="section-head">
       <span class="section-tag">RAAD MEDIA CHALLENGES</span>
@@ -149,6 +160,28 @@
     </div>
   </section>
 
+  <!-- ═══════════ ATTACKS ═══════════ -->
+  <section id="attacks" class="section">
+    <div class="section-head">
+      <span class="section-tag">CYBER ATTACKS</span>
+      <h2>حملات سایبری ثبت‌شده</h2>
+    </div>
+    <div class="cards-grid">
+      {% for a in attacks %}
+      <article class="cyber-card attack status-{{ a.status|lower }}">
+        <div class="card-tag">{{ a.severity }} // {{ a.status }}</div>
+        <h3>{{ a.title }}</h3>
+        <p>هدف: {{ a.target }}</p>
+        <p>{{ a.description[:120] }}{% if a.description|length > 120 %}...{% endif %}</p>
+        <div class="card-meta">// {{ a.started_at[:19] }}</div>
+      </article>
+      {% else %}
+      <div class="empty-state">حمله‌ای ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ═══════════ PEACE ═══════════ -->
   <section id="peace" class="section">
     <div class="section-head">
       <span class="section-tag">PEACE PROTOCOL</span>
@@ -168,6 +201,7 @@
     </div>
   </section>
 
+  <!-- ═══════════ MEMBERS ═══════════ -->
   <section id="members" class="section">
     <div class="section-head">
       <span class="section-tag">RAAD MEMBERS</span>
@@ -185,17 +219,19 @@
       <div class="empty-state">عضوی ثبت نشده است.</div>
       {% endfor %}
     </div>
+
+    <!-- Auth forms -->
     <div class="auth-forms">
       <form class="auth-form" method="post" action="{{ url_for('register') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <h3>ثبت‌نام عضو جدید</h3>
+        <h3>&gt; REGISTER</h3>
         <input name="username" placeholder="نام کاربری" required minlength="3">
         <input name="password" type="password" placeholder="رمز عبور" required minlength="6">
         <button class="btn btn-primary" type="submit">ثبت‌نام</button>
       </form>
       <form class="auth-form" method="post" action="{{ url_for('member_login') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <h3>ورود اعضا</h3>
+        <h3>&gt; LOGIN</h3>
         <input name="username" placeholder="نام کاربری" required>
         <input name="password" type="password" placeholder="رمز عبور" required>
         <button class="btn btn-primary" type="submit">ورود</button>
@@ -204,12 +240,13 @@
     {% if session.member_name %}
     <form method="post" action="{{ url_for('member_logout') }}" class="logout-bar">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <span>خوش آمدی، {{ session.member_name }}</span>
+      <span>// خوش آمدی، {{ session.member_name }}</span>
       <button class="btn btn-ghost" type="submit">خروج</button>
     </form>
     {% endif %}
   </section>
 
+  <!-- ═══════════ MEDIA ═══════════ -->
   <section id="media" class="section">
     <div class="section-head">
       <span class="section-tag">SHANZI MEDIA</span>
@@ -220,20 +257,23 @@
       <article class="cyber-card media">
         <div class="card-tag">{{ v.category }}</div>
         <h3>{{ v.title }}</h3>
-        <p>{{ v.description[:140] }}</p>
-        {% if v.apriat_url %}<a class="btn btn-ghost" href="{{ v.apriat_url }}" target="_blank" rel="noopener">مشاهده در آپارات</a>{% endif %}
+        <p>{{ v.description[:140] }}{% if v.description|length > 140 %}...{% endif %}</p>
+        {% if v.apriat_url %}
+        <a class="btn btn-ghost" href="{{ v.apriat_url }}" target="_blank" rel="noopener">مشاهده در آپارات</a>
+        {% endif %}
       </article>
       {% else %}
       <div class="empty-state">ویدئویی ثبت نشده است.</div>
       {% endfor %}
     </div>
     {% if settings.aparat_channel %}
-    <div class="channel-link">
+    <div class="channel-link" style="text-align:center;margin-top:30px">
       <a class="btn btn-primary" href="{{ settings.aparat_channel }}" target="_blank" rel="noopener">کانال آپارات اتحادیه</a>
     </div>
     {% endif %}
   </section>
 
+  <!-- ═══════════ LOGS ═══════════ -->
   <section id="logs" class="section">
     <div class="section-head">
       <span class="section-tag">RAAD ACTIVITY LOG</span>
@@ -241,10 +281,16 @@
     </div>
     <div class="table-wrap">
       <table class="cyber-table">
-        <thead><tr><th>زمان</th><th>نوع</th><th>توضیحات</th></tr></thead>
+        <thead>
+          <tr><th>زمان</th><th>نوع</th><th>توضیحات</th></tr>
+        </thead>
         <tbody>
         {% for l in logs %}
-          <tr><td>{{ l.created_at[:19] }}</td><td>{{ l.event_type }}</td><td>{{ l.description }}</td></tr>
+          <tr>
+            <td>{{ l.created_at[:19] }}</td>
+            <td>{{ l.event_type }}</td>
+            <td>{{ l.description }}</td>
+          </tr>
         {% else %}
           <tr><td colspan="3">رویدادی ثبت نشده است.</td></tr>
         {% endfor %}
@@ -254,12 +300,15 @@
   </section>
 </main>
 
+<!-- ═══════════ FOOTER ═══════════ -->
 <footer class="site-footer">
   <div class="footer-brand">
     <div class="logo-text">RAAD AL-EZZA</div>
     <div class="logo-sub">«صلح‌طلب ولی جنگ‌بلد»</div>
   </div>
-  <div class="footer-note">ساخته‌شده توسط برند <strong>SHANZI</strong> | © 2025 اتحادیه رعدالعزه</div>
+  <div class="footer-note">
+    &gt; powered by <strong>SHANZI</strong> // &copy; 2025 اتحادیه رعدالعزه
+  </div>
 </footer>
 
 <div id="flash-container">
