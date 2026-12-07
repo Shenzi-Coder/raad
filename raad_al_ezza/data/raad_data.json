@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "created_at": "2025-01-01T00:00:00",
+    "version": 1,
+    "brand": "RAAD AL-EZZA",
+    "powered_by": "SHANZI"
+  },
+  "settings": {
+    "union_status": "ACTIVE",
+    "status_message": "اتحادیه در وضعیت آماده‌باش کامل قرار دارد. تمام سیستم‌ها آنلاین.",
+    "aparat_channel": "https://www.aparat.com/yashar2536/",
+    "president_name": "yashar2536"
+  },
+  "stats": {
+    "wins": { "value": 0, "updated_at": "2025-01-01T00:00:00" },
+    "peaces": { "value": 0, "updated_at": "2025-01-01T00:00:00" },
+    "losses": { "value": 0, "updated_at": "2025-01-01T00:00:00" },
+    "members": { "value": 1, "updated_at": "2025-01-01T00:00:00" },
+    "challenges": { "value": 1, "updated_at": "2025-01-01T00:00:00" },
+    "announcements": { "value": 0, "updated_at": "2025-01-01T00:00:00" }
+  },
+  "users": [],
+  "announcements": [],
+  "challenges": [
+    {
+      "id": 1,
+      "title": "اعلام چالش رسانه‌ای رسمی",
+      "subject": "کانال saumark",
+      "description": "اتحادیه رعدالعزه چالش رسانه‌ای رسمی خود را علیه کانال saumark اعلام می‌کند. این چالش در چارچوب رقابت سالم رسانه‌ای و پاسخ مستند به ادعاهای مطرح‌شده برگزار می‌شود.",
+      "reason": "ادعاهای نادرست و محتوای مغرضانه علیه اتحادیه",
+      "start_date": "2025-01-15",
+      "end_date": "",
+      "status": "ACTIVE",
+      "created_at": "2025-01-15T10:00:00"
+    }
+  ],
+  "attacks": [
+    {
+      "id": 1,
+      "target": "https://www.aparat.com/sauemark/",
+      "title": "عملیات سایبری - اعلام وضعیت حمله",
+      "description": "وضعیت حمله رسانه‌ای علیه کانال هدف فعال شد. پاسخ مستند و محتوای متقابل در حال آماده‌سازی است.",
+      "severity": "HIGH",
+      "status": "ACTIVE",
+      "started_at": "2025-01-15T10:00:00",
+      "ended_at": ""
+    }
+  ],
+  "peaces": [],
+  "media": [
+    {
+      "id": 1,
+      "title": "کانال رسمی آپارات اتحادیه",
+      "description": "کانال رسمی رسانه‌ای اتحادیه رعدالعزه در آپارات.",
+      "apriat_url": "https://www.aparat.com/yashar2536/",
+      "thumbnail": "",
+      "category": "کانال رسمی",
+      "featured": 1,
+      "created_at": "2025-01-15T10:00:00"
+    }
+  ],
+  "activity_log": [
+    {
+      "id": 3,
+      "event_type": "ATTACK_CREATE",
+      "description": "حمله: اعلام وضعیت حمله → https://www.aparat.com/sauemark/",
+      "actor": "system",
+      "created_at": "2025-01-15T10:00:00"
+    },
+    {
+      "id": 2,
+      "event_type": "CHALLENGE_CREATE",
+      "description": "چالش: اعلام چالش رسانه‌ای رسمی (saumark)",
+      "actor": "system",
+      "created_at": "2025-01-15T10:00:00"
+    },
+    {
+      "id": 1,
+      "event_type": "SYSTEM_INIT",
+      "description": "راه‌اندازی اولیه سیستم با تنظیمات کانال yashar2536",
+      "actor": "system",
+      "created_at": "2025-01-15T09:00:00"
+    }
+  ],
+  "counters": {
+    "user_id": 0,
+    "announcement_id": 0,
+    "challenge_id": 1,
+    "attack_id": 1,
+    "peace_id": 0,
+    "media_id": 1,
+    "log_id": 3
+  }
+}
