@@ -10,6 +10,8 @@
 <div class="cyber-bg"></div>
 
 {% if page == 'login' %}
+
+<!-- ═══════════ LOGIN ═══════════ -->
 <div class="login-wrap">
   <div class="login-card">
     <div class="login-logo">⚡</div>
@@ -17,24 +19,27 @@
     <p class="login-sub">ورود اختصاصی به پنل ریاست اتحادیه رعدالعزه</p>
     {% with msgs = get_flashed_messages(with_categories=true) %}
       {% for cat, msg in msgs %}
-      <div class="flash {{ cat }}">{{ msg }}</div>
+      <div class="flash {{ cat }}" style="margin-bottom:14px">{{ msg }}</div>
       {% endfor %}
     {% endwith %}
     <form method="post" action="{{ url_for('president_login') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label>نام کاربری</label>
-      <input name="username" required autocomplete="username">
-      <label>رمز عبور</label>
-      <input name="password" type="password" required autocomplete="current-password">
-      <button class="btn btn-primary full" type="submit">ورود امن</button>
+      <label>// USERNAME</label>
+      <input name="username" required autocomplete="username" placeholder="root">
+      <label>// PASSWORD</label>
+      <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+      <button class="btn btn-primary full" type="submit">&gt; AUTHENTICATE</button>
     </form>
-    <a class="back-link" href="{{ url_for('index') }}">بازگشت به سایت</a>
+    <a class="back-link" href="{{ url_for('index') }}">&lt; بازگشت به سایت</a>
   </div>
 </div>
 
 {% else %}
 
+<!-- ═══════════ DASHBOARD ═══════════ -->
 <div class="admin-layout">
+
+  <!-- Sidebar -->
   <aside class="admin-sidebar" id="adminSidebar">
     <div class="sidebar-brand">
       <div class="logo-mark">⚡</div>
@@ -48,17 +53,20 @@
       <a href="#statistics">Statistics</a>
       <a href="#members">Members</a>
       <a href="#media-challenges">Media Challenges</a>
+      <a href="#cyber-attacks">Cyber Attacks</a>
       <a href="#peace-protocol">Peace Protocol</a>
       <a href="#announcements">Announcements</a>
+      <a href="#shanzhi-media">Shanzi Media</a>
       <a href="#activity-logs">Activity Logs</a>
       <a href="#settings">Settings</a>
     </nav>
     <form method="post" action="{{ url_for('president_logout') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button class="btn btn-danger full" type="submit">Logout</button>
+      <button class="btn btn-danger full" type="submit">&gt; LOGOUT</button>
     </form>
   </aside>
 
+  <!-- Main -->
   <main class="admin-main">
     <button class="menu-toggle admin-toggle" id="adminToggle">☰</button>
 
@@ -68,34 +76,55 @@
       {% endfor %}
     {% endwith %}
 
+    <!-- ═══ OVERVIEW ═══ -->
     <section id="overview" class="admin-section">
-      <h2>Overview</h2>
+      <h2>// OVERVIEW</h2>
       <div class="stats-grid compact">
-        <div class="stat-card wins"><div class="stat-label">بردها</div><div class="stat-value">{{ stats.wins.value }}</div></div>
-        <div class="stat-card peaces"><div class="stat-label">صلح‌ها</div><div class="stat-value">{{ stats.peaces.value }}</div></div>
-        <div class="stat-card losses"><div class="stat-label">باخت‌ها</div><div class="stat-value">{{ stats.losses.value }}</div></div>
-        <div class="stat-card members"><div class="stat-label">اعضا</div><div class="stat-value">{{ stats.members.value }}</div></div>
-        <div class="stat-card challenges"><div class="stat-label">چالش‌ها</div><div class="stat-value">{{ stats.challenges.value }}</div></div>
-        <div class="stat-card announcements"><div class="stat-label">اطلاعیه‌ها</div><div class="stat-value">{{ stats.announcements.value }}</div></div>
+        <div class="stat-card wins">
+          <div class="stat-label">بردها</div>
+          <div class="stat-value">{{ stats.wins.value }}</div>
+        </div>
+        <div class="stat-card peaces">
+          <div class="stat-label">صلح‌ها</div>
+          <div class="stat-value">{{ stats.peaces.value }}</div>
+        </div>
+        <div class="stat-card losses">
+          <div class="stat-label">باخت‌ها</div>
+          <div class="stat-value">{{ stats.losses.value }}</div>
+        </div>
+        <div class="stat-card members">
+          <div class="stat-label">اعضا</div>
+          <div class="stat-value">{{ stats.members.value }}</div>
+        </div>
+        <div class="stat-card challenges">
+          <div class="stat-label">چالش‌ها</div>
+          <div class="stat-value">{{ stats.challenges.value }}</div>
+        </div>
+        <div class="stat-card announcements">
+          <div class="stat-label">اطلاعیه‌ها</div>
+          <div class="stat-value">{{ stats.announcements.value }}</div>
+        </div>
       </div>
     </section>
 
+    <!-- ═══ STATISTICS ═══ -->
     <section id="statistics" class="admin-section">
-      <h2>Statistics</h2>
+      <h2>// STATISTICS</h2>
       <div class="form-grid">
         {% for key, label in [('wins','بردها'),('peaces','صلح‌ها'),('losses','باخت‌ها'),('members','اعضا'),('challenges','چالش‌ها'),('announcements','اطلاعیه‌ها')] %}
         <form class="inline-form" method="post" action="{{ url_for('update_stats') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="key" value="{{ key }}">
           <label>{{ label }}</label>
-          <input type="number" name="value" min="0" value="{{ stats[key].value }}" required>
+          <input type="number" name="value" min="0" value="{{ stats[key].value }}" required style="width:100px">
           <button class="btn btn-primary" type="submit">ذخیره</button>
         </form>
         {% endfor %}
       </div>
+
       <form method="post" action="{{ url_for('update_status') }}" class="stacked-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <h3>وضعیت اتحادیه</h3>
+        <h3 style="color:var(--green);margin-bottom:8px">// وضعیت اتحادیه</h3>
         <select name="union_status">
           {% for s in ['ACTIVE','STANDBY','PEACE','ALERT'] %}
           <option value="{{ s }}" {{ 'selected' if settings.union_status==s }}>{{ s }}</option>
@@ -106,18 +135,21 @@
       </form>
     </section>
 
+    <!-- ═══ MEMBERS ═══ -->
     <section id="members" class="admin-section">
-      <h2>Members</h2>
+      <h2>// MEMBERS</h2>
       <div class="table-wrap">
         <table class="cyber-table">
-          <thead><tr><th>#</th><th>نام کاربری</th><th>نقش</th><th>تاریخ عضویت</th><th>تغییر نقش</th></tr></thead>
+          <thead>
+            <tr><th>#</th><th>نام کاربری</th><th>نقش</th><th>تاریخ عضویت</th><th>تغییر نقش</th></tr>
+          </thead>
           <tbody>
           {% for m in members %}
             <tr>
               <td>{{ m.id }}</td>
               <td>{{ m.username }}</td>
               <td>{{ m.role }}</td>
-              <td>{{ m.joined_at[:10] }}</td>
+              <td>{{ m.joined_at[:10] if m.joined_at else '-' }}</td>
               <td>
                 <form method="post" action="{{ url_for('update_member_role', uid=m.id) }}" class="inline-form">
                   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -138,8 +170,9 @@
       </div>
     </section>
 
+    <!-- ═══ MEDIA CHALLENGES ═══ -->
     <section id="media-challenges" class="admin-section">
-      <h2>Media Challenges</h2>
+      <h2>// MEDIA CHALLENGES</h2>
       <form method="post" action="{{ url_for('create_challenge') }}" class="stacked-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input name="title" placeholder="عنوان اعلامیه" required>
@@ -160,11 +193,12 @@
       </form>
       <div class="table-wrap">
         <table class="cyber-table">
-          <thead><tr><th>عنوان</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <thead><tr><th>عنوان</th><th>موضوع</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody>
           {% for c in challenges %}
             <tr>
               <td>{{ c.title }}</td>
+              <td>{{ c.subject }}</td>
               <td>{{ c.status }}</td>
               <td class="row-actions">
                 <form method="post" action="{{ url_for('update_challenge_status', cid=c.id) }}" class="inline-form">
@@ -183,15 +217,73 @@
               </td>
             </tr>
           {% else %}
-            <tr><td colspan="3">چالشی ثبت نشده است.</td></tr>
+            <tr><td colspan="4">چالشی ثبت نشده است.</td></tr>
           {% endfor %}
           </tbody>
         </table>
       </div>
     </section>
 
+    <!-- ═══ CYBER ATTACKS ═══ -->
+    <section id="cyber-attacks" class="admin-section">
+      <h2>// CYBER ATTACKS</h2>
+      <form method="post" action="{{ url_for('create_attack') }}" class="stacked-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="عنوان حمله" required>
+        <input name="target" placeholder="هدف (کانال / شخصیت رسانه‌ای)">
+        <textarea name="description" placeholder="توضیحات" rows="3"></textarea>
+        <div class="row">
+          <select name="severity">
+            <option value="LOW">LOW</option>
+            <option value="MEDIUM" selected>MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+            <option value="CRITICAL">CRITICAL</option>
+          </select>
+          <select name="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="COMPLETED">COMPLETED</option>
+            <option value="CANCELLED">CANCELLED</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">ثبت حمله</button>
+      </form>
+      <div class="table-wrap">
+        <table class="cyber-table">
+          <thead><tr><th>عنوان</th><th>هدف</th><th>شدت</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <tbody>
+          {% for a in attacks %}
+            <tr>
+              <td>{{ a.title }}</td>
+              <td>{{ a.target }}</td>
+              <td>{{ a.severity }}</td>
+              <td>{{ a.status }}</td>
+              <td class="row-actions">
+                <form method="post" action="{{ url_for('update_attack_status', aid=a.id) }}" class="inline-form">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <select name="status">
+                    {% for s in ['ACTIVE','COMPLETED','CANCELLED'] %}
+                    <option value="{{ s }}" {{ 'selected' if a.status==s }}>{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="btn btn-ghost" type="submit">تغییر</button>
+                </form>
+                <form method="post" action="{{ url_for('delete_attack', aid=a.id) }}" onsubmit="return confirm('حذف شود؟')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-danger" type="submit">حذف</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">حمله‌ای ثبت نشده است.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══ PEACE PROTOCOL ═══ -->
     <section id="peace-protocol" class="admin-section">
-      <h2>Peace Protocol</h2>
+      <h2>// PEACE PROTOCOL</h2>
       <form method="post" action="{{ url_for('create_peace') }}" class="stacked-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input name="title" placeholder="عنوان توافق" required>
@@ -214,7 +306,9 @@
           <tbody>
           {% for p in peaces %}
             <tr>
-              <td>{{ p.title }}</td><td>{{ p.parties }}</td><td>{{ p.status }}</td>
+              <td>{{ p.title }}</td>
+              <td>{{ p.parties }}</td>
+              <td>{{ p.status }}</td>
               <td>
                 <form method="post" action="{{ url_for('delete_peace', pid=p.id) }}" onsubmit="return confirm('حذف شود؟')">
                   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -230,8 +324,9 @@
       </div>
     </section>
 
+    <!-- ═══ ANNOUNCEMENTS ═══ -->
     <section id="announcements" class="admin-section">
-      <h2>Announcements</h2>
+      <h2>// ANNOUNCEMENTS</h2>
       <form method="post" action="{{ url_for('create_announcement') }}" class="stacked-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input name="title" placeholder="عنوان اطلاعیه" required>
@@ -268,14 +363,57 @@
       </div>
     </section>
 
+    <!-- ═══ SHANZI MEDIA ═══ -->
+    <section id="shanzhi-media" class="admin-section">
+      <h2>// SHANZI MEDIA</h2>
+      <form method="post" action="{{ url_for('create_media') }}" class="stacked-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="title" placeholder="عنوان ویدئو" required>
+        <textarea name="description" placeholder="توضیحات" rows="3"></textarea>
+        <input name="apriat_url" placeholder="لینک آپارات">
+        <input name="thumbnail" placeholder="لینک تصویر بندانگشتی">
+        <input name="category" placeholder="دسته‌بندی">
+        <label class="check"><input type="checkbox" name="featured" value="1"> ویدئوی منتخب</label>
+        <button class="btn btn-primary" type="submit">ثبت ویدئو</button>
+      </form>
+      <div class="table-wrap">
+        <table class="cyber-table">
+          <thead><tr><th>عنوان</th><th>دسته</th><th>منتخب</th><th>حذف</th></tr></thead>
+          <tbody>
+          {% for m in media %}
+            <tr>
+              <td>{{ m.title }}</td>
+              <td>{{ m.category }}</td>
+              <td>{{ '★' if m.featured else '-' }}</td>
+              <td>
+                <form method="post" action="{{ url_for('delete_media', mid=m.id) }}" onsubmit="return confirm('حذف شود؟')">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-danger" type="submit">حذف</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4">ویدئویی ثبت نشده است.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══ ACTIVITY LOGS ═══ -->
     <section id="activity-logs" class="admin-section">
-      <h2>Activity Logs</h2>
+      <h2>// ACTIVITY LOGS</h2>
       <div class="table-wrap">
         <table class="cyber-table">
           <thead><tr><th>زمان</th><th>نوع</th><th>توضیحات</th><th>توسط</th></tr></thead>
           <tbody>
           {% for l in logs %}
-            <tr><td>{{ l.created_at[:19] }}</td><td>{{ l.event_type }}</td><td>{{ l.description }}</td><td>{{ l.actor }}</td></tr>
+            <tr>
+              <td>{{ l.created_at[:19] }}</td>
+              <td>{{ l.event_type }}</td>
+              <td>{{ l.description }}</td>
+              <td>{{ l.actor }}</td>
+            </tr>
           {% else %}
             <tr><td colspan="4">رویدادی ثبت نشده است.</td></tr>
           {% endfor %}
@@ -284,17 +422,25 @@
       </div>
     </section>
 
+    <!-- ═══ SETTINGS ═══ -->
     <section id="settings" class="admin-section">
-      <h2>Settings</h2>
+      <h2>// SETTINGS</h2>
       <form method="post" action="{{ url_for('update_settings') }}" class="stacked-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <label>لینک کانال آپارات</label>
+        <label style="color:var(--green);font-size:12px">// لینک کانال آپارات</label>
         <input name="aparat_channel" value="{{ settings.aparat_channel }}" placeholder="https://www.aparat.com/...">
-        <label>نام نمایشی رئیس</label>
+        <label style="color:var(--green);font-size:12px">// نام نمایشی رئیس</label>
         <input name="president_name" value="{{ settings.president_name }}">
         <button class="btn btn-primary" type="submit">ذخیره تنظیمات</button>
       </form>
+
+      <h3 style="color:var(--green);margin-top:22px;font-size:14px">// مشاهده داده‌های خام JSON</h3>
+      <a class="btn btn-ghost" href="?show=json">نمایش raad_data.json</a>
+      {% if json_raw %}
+      <div class="json-view">{{ json_raw }}</div>
+      {% endif %}
     </section>
+
   </main>
 </div>
 
